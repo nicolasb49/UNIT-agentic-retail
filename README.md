@@ -4,21 +4,42 @@ Lokale deutschsprachige Baumarkt-Simulation. Gemma 4 plant Projekte im Dialog un
 
 ## Start auf dem Mac
 
-Docker Desktop starten. Den lokalen Model Runner einmalig einrichten und das Modell laden:
+### Voraussetzungen
+
+- Docker Desktop
+- Python ab 3.9
+- macOS im Terminal
+
+Docker Desktop starten und dann einmalig den lokalen Model Runner einrichten sowie das Modell laden:
 
 ```sh
 docker desktop enable model-runner --tcp=12434
 docker model pull ai/gemma4
 ```
 
-Im Projektverzeichnis ausführen:
+Das Repository klonen und in das Projektverzeichnis wechseln:
+
+```sh
+git clone https://github.com/nicolasb49/agentic-retail.git
+cd agentic-retail
+```
+
+Anschließend die virtuelle Python-Umgebung erstellen und die App starten:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python server.py
 ```
 
-[Projektwerkstatt öffnen](http://127.0.0.1:8765). Python ab 3.9 genügt. Zusätzliche Python- oder JavaScript-Pakete sind entbehrlich.
+[Projektwerkstatt öffnen](http://127.0.0.1:8765). Zusätzliche Python- oder JavaScript-Pakete sind entbehrlich. Die App stoppen mit `Strg+C`.
+
+Der Port `8765` muss frei sein. Wenn der laufende Server unter einem anderen Port starten soll:
+
+```sh
+PORT=9000 .venv/bin/python server.py
+```
+
+Danach die Adresse `http://127.0.0.1:9000` öffnen.
 
 ## Sortiment und Suche
 
