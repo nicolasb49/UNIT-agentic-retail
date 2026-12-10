@@ -49,8 +49,8 @@ Du brauchst Git, Python **3.13** für die empfohlene Entwicklungsumgebung und ei
 ### 1. Repository und Python-Umgebung einrichten
 
 ```sh
-git clone https://github.com/nicolasb49/agentic-retail.git
-cd agentic-retail
+git clone https://github.com/nicolasb49/UNIT-agentic-retail.git
+cd UNIT-agentic-retail
 python3.13 -m venv .venv
 . .venv/bin/activate
 ```
