@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #281e22;
+  background: #f8f6f1;
+}
+
+body {
+  margin: 0;
+  padding: clamp(24px, 6vw, 72px);
+}
+
+main {
+  max-width: 720px;
+  margin: clamp(20px, 10vh, 108px) auto 0;
+}
+
+.brand {
+  margin: 0 0 16px;
+  font-size: .9rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+
+.brand span, .arrow {
+  color: #982253;
+}
+
+h1 {
+  margin: 0 0 32px;
+  max-width: 17ch;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: clamp(16px, 4vw, 26px);
+  color: inherit;
+  background: #fff;
+  border: 1px solid #dcd5d8;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+  border-color: #982253;
+  background: #fdf2f7;
+}
+
+a:focus-visible {
+  outline: 2px solid #982253;
+  outline-offset: 3px;
+}
+
+a strong {
+  font-size: 1.25rem;
+}
+
+a span:not(.arrow) {
+  grid-column: 1;
+  color: #62555b;
+  line-height: 1.45;
+}
+
+.arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.35rem;
+}

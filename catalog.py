@@ -1,4 +1,7 @@
 """Fiktives Werkraum-Sortiment. Alle Preise in Eurocent."""
+
+# Eine Zeile pro Artikel erleichtert den Review von Sortimentsänderungen.
+# fmt: off
 GROUPS = {
     "Sauna & Bad": [
         ("S1", "Kompaktsauna Fichte 145 × 145 × 200 cm", 179900, "Set inkl. Kabine, Tür, Bank, Ofen, Steuerung und Montagematerial"),
@@ -131,11 +134,9 @@ GROUPS = {
         ("R6", "Fahrrad-Werkzeugset", 1990, "Innensechskant, Reifenheber, Flickzeug und Kettenöl"),
     ],
 }
-CATALOG = [dict(id=i, name=n, price=p, unit=u, category=c)
-           for c, rows in GROUPS.items() for i, n, p, u in rows]
-BY_ID = {item["id"]: item for item in CATALOG}
-
+# fmt: on
 # Verkaufseinheiten für die Umrechnung eines vom Kunden benötigten Maßes.
+# fmt: off
 COVERAGE = {
     "B1": (1, "m²"), "B2": (1, "m²"), "B5": (3, "m"),
     "G2": (40, "l"), "G3": (50, "l"), "G4": (40, "l"),
@@ -148,3 +149,4 @@ COVERAGE = {
     "A1": (0.72, "m²"), "A2": (2, "m²"), "P3": (5, "l"),
     "T1": (1.2, "m²"), "T4": (30, "m"), "T7": (6, "m²"),
 }
+# fmt: on

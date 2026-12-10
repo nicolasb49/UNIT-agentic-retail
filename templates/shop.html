@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#171516">
-  <title>Agentic Retail · UNIT</title>
+  <title>$shop_name · UNIT</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23F99D27'/%3E%3Cpath d='m5 27 7-16h6l-7 16zm10 0 7-16h6l-7 16zm10 0 7-16h4l-7 16z' fill='%23242622'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
 </head>
-<body>
+<body data-shop="$shop_config">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8m-8 3h5"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3.5 3.5h7v7h-7zm10 0h7v7h-7zm-10 10h7v7h-7zm10 0h7v7h-7z"/></symbol>
@@ -30,6 +30,7 @@
 </div><div class="nav-shell"><nav aria-label="Hauptnavigation">
     <a href="#werkstatt" data-page="werkstatt"><svg><use href="#i-spark"/></svg>UNIT</a>
     <a href="#sortiment" data-page="sortiment" id="all-stock"><svg><use href="#i-grid"/></svg>Sortiment</a>
+    <a class="shop-switch" href="/">Shop wechseln</a>
     <div id="department-links" aria-label="Abteilungen"></div>
   </nav></div></header>
 <div id="notice" role="status" aria-live="polite"></div><main>
@@ -40,7 +41,7 @@
       <svg class="wires" id="wires" aria-hidden="true"><defs><linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="10%" y1="0%" x2="90%" y2="100%"><stop stop-color="#f99d27"/><stop offset="1" stop-color="#ed3e99"/></linearGradient></defs><g id="edges"></g></svg>
       <div class="satellites" id="satellites" aria-label="Projektideen und Artikel"></div>
     <article class="assistant-panel">
-      <div class="panel-bar"><span class="agent-tag"><span class="icon-square"><svg><use href="#i-spark"/></svg></span>UNIT</span><span id="connection" class="connection" title="Verbindung zum lokalen Docker-Modell"><i></i>Verbinde …</span></div>
+      <div class="panel-bar"><span class="agent-tag"><span class="icon-square"><svg><use href="#i-spark"/></svg></span>UNIT <span class="shop-name">$shop_name</span></span><span id="connection" class="connection" title="Verbindung zum lokalen Docker-Modell"><i></i>Verbinde …</span></div>
       <div class="studio-intro" id="intro"><h1>Agentic <span>Retail</span></h1><p>Was möchtest du bauen?</p></div>
       <ol class="journey" id="journey" aria-label="Dein Einkaufsweg" hidden></ol>
       <div class="chat-log" id="log" role="log" aria-live="polite"></div>

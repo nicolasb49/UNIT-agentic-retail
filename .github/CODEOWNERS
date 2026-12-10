@@ -1,0 +1,13 @@
+# Auffangregel für das gesamte Repository.
+* @nicolasb49
+
+# Spezifische Regeln hierunter ergänzen. Das letzte passende Muster gewinnt.
+# Beispiele für künftige Zuständigkeiten:
+# /public/ @nicolasb49
+# /werkraum/shops/hornbach.py @nicolasb49
+# /catalog.py @nicolasb49
+
+# Änderungen an Ownership und GitHub-Konfiguration gehen an Nicolas.
+# Diese Regeln stehen nach allgemeinen Pfadregeln.
+# /.github/ deckt auch diese CODEOWNERS-Datei ab.
+/.github/ @nicolasb49

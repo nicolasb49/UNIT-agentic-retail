@@ -1,4 +1,36 @@
+# Python und lokale Prüfungen
 .venv/
+venv/
 __pycache__/
-.werkraum.sqlite3*
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Lokale Konfiguration und Zugangsdaten
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# SQLite-Daten und zugehörige WAL-, SHM- und Journal-Dateien
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Browser-Tooling, Editoren und Betriebssystem
+node_modules/
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db

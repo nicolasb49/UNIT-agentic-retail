@@ -4,11 +4,7 @@ const $ = id => document.getElementById(id);
 const money = cents => (cents / 100).toLocaleString('de-DE', {style:'currency', currency:'EUR'});
 const dateTime = new Intl.DateTimeFormat('de-DE', {dateStyle:'medium', timeStyle:'short'});
 const pages = {werkstatt:'UNIT', sortiment:'Sortiment', bestellungen:'Bestellungen'};
-const projects = [
-  ['Sauna im Bad', 'sauna', 'Ich möchte eine Sauna in mein Badezimmer bauen. Plane einen passenden Warenkorb. Stelle mir zuerst die nötigen Rückfragen.'],
-  ['Balkon gestalten', 'balcony', 'Ich möchte meinen Balkon neu gestalten. Hilf mir bei der Planung und stelle einen passenden Warenkorb zusammen.'],
-  ['Garten umbauen', 'garden', 'Ich möchte meinen Garten umbauen. Plane mit mir ein Projekt und stelle die benötigten Materialien zusammen.']
-];
+const shop = JSON.parse(document.body.dataset.shop);
 let state = {messages:[], cart:[], orders:[], catalog:[]};
 let loaded = false;
 let busy = false;
@@ -33,7 +29,7 @@ function icon(name) {
 async function api(path, data) {
   const options = data === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)};
   let response;
-  try { response = await fetch('/api/' + path, options); }
+  try { response = await fetch('api/' + path, options); }
   catch { throw new Error('Die lokale Werkstatt ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.'); }
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || 'Die Anfrage ist fehlgeschlagen.');
@@ -51,15 +47,8 @@ function switchPage() {
   });
   $('department-links').hidden = key !== 'sortiment';
   document.body.classList.toggle('studio-view', key === 'werkstatt');
-  document.title = 'Agentic Retail · ' + pages[key];
+  document.title = shop.name + ' · ' + pages[key];
 }
-const ideas = [
-  ...projects.map(([name, image, brief], i) => ({name, image, brief, category:['Sauna & Bad','Balkon & Terrasse','Garten & Beet'][i]})),
-  {name:'Akustik im Büro', category:'Akustik & Homeoffice', brief:'Ich möchte 3 m² Wand mit Akustikpaneelen verkleiden. Mein Budget ist 250 Euro.'},
-  {name:'Tomaten vorziehen', category:'Anzucht & Gewächshaus', brief:'Ich möchte auf der Fensterbank 12 Balkontomaten vorziehen. Mein Budget ist 60 Euro.'},
-  {name:'Fahrradecke einrichten', category:'Fahrrad & Garage', brief:'Ich möchte zwei Fahrräder in der Garage abstellen und reparieren. Ohne Bohren, Budget 180 Euro.'}
-];
-
 function relevance(name, context) {
   const terms = name.toLocaleLowerCase('de').match(/[\p{L}]{4,}/gu) || [];
   return terms.filter(word => context.includes(word)).length;
@@ -115,10 +104,10 @@ function renderNetwork() {
   const chosen = (order?.items || state.cart).map(row => ({...state.catalog.find(p => p.id === row.id), ...row}));
   const context = [pendingMessage || $('prompt').value, ...state.messages.slice(-4).map(m => m.content)].join(' ').toLocaleLowerCase('de');
   const score = item => relevance(item.name + ' ' + item.category, context);
-  const rankedIdeas = ideas.map(idea => ({idea, rank:score(idea) + chosen.filter(p => p.category === idea.category).length}))
+  const rankedIdeas = shop.ideas.map(idea => ({idea, rank:score(idea) + chosen.filter(p => p.category === idea.category).length}))
     .sort((a,b) => b.rank - a.rank);
   const matches = [...state.catalog].sort((a,b) => score(b) - score(a));
-  const defaults = ['W3','B1','G1'].map(id => state.catalog.find(p => p.id === id)).filter(Boolean);
+  const defaults = shop.featuredIds.map(id => state.catalog.find(p => p.id === id)).filter(Boolean);
   const productPool = [...new Set([...chosen,...matches.filter(score),...defaults,...matches].map(p => p.id))];
   const ideaCount = Math.max(1, 6 - Math.max(3, chosen.length));
   const nodes = rankedIdeas.slice(0,ideaCount).map(({idea,rank}) => [idea,rank > 0]);
