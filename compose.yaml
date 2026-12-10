@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    image: unit-agentic-retail:local
+    init: true
+    ports:
+      - "${HOST_PORT:-8765}:8765"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8765
+      MODEL: ${MODEL:-ai/gemma4}
+      MODEL_BASE_URL: ${DOCKER_MODEL_BASE_URL:-http://host.docker.internal:12434/engines/v1}
+      WERKRAUM_DB: /data/werkraum.sqlite3
+    volumes:
+      - werkraum-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  werkraum-data:

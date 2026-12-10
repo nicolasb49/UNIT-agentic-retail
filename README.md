@@ -8,7 +8,7 @@ Der Browser lädt HTML, CSS und JavaScript direkt vom Python-HTTP-Server. Er ver
 
 | Pfad | Verantwortung |
 | --- | --- |
-| `server.py` | Start auf Loopback, statische Dateien, HTTP-Routen, Eingabeprüfung und Sitzungs-Cookie |
+| `server.py` | Konfigurierbarer HTTP-Start, statische Dateien, HTTP-Routen, Eingabeprüfung und Sitzungs-Cookie |
 | `catalog.py` | Bestehendes Hornbach-Sortiment und Reichweiten je Verkaufseinheit |
 | `werkraum/config.py` | Standardwerte und Einstellungen aus der Prozessumgebung |
 | `werkraum/shops/` | Registrierung und getrennte Planungsabläufe für Hornbach und den Demo-Baumarkt |
@@ -76,6 +76,20 @@ python server.py
 
 Öffne die [Shop-Auswahl](http://127.0.0.1:8765) und klicke auf Hornbach oder den Demo-Baumarkt. Über **Shop wechseln** kommst du zurück. Der Server bindet an `127.0.0.1`. Mit `Ctrl+C` beendest du ihn. Wenn der Port belegt ist, starte zum Beispiel mit `PORT=9000 python server.py` und öffne Port `9000` im Browser.
 
+### Anwendung mit Docker Compose starten
+
+Nach der Einrichtung von Docker Model Runner kannst du die Anwendung statt mit lokalem Python auch in einem Container starten. Dafür sind keine lokale virtuelle Umgebung und keine Python-Installation nötig.
+
+```sh
+docker compose up --build
+```
+
+Öffne anschließend die [Shop-Auswahl](http://127.0.0.1:8765). Der Container erreicht den Model Runner auf dem Host über `host.docker.internal`; die Compose-Datei enthält dafür auch die Zuordnung für Linux. Wenn dein Modell-Endpunkt abweicht, kannst du `DOCKER_MODEL_BASE_URL` in `.env` setzen. Für einen anderen lokalen HTTP-Port kannst du dort beispielsweise `HOST_PORT=9000` eintragen und anschließend Port `9000` im Browser öffnen.
+
+Die Sitzungsdatenbank liegt im benannten Docker-Volume `werkraum-data` und bleibt beim Neubau oder Neustart erhalten. Beende die Container mit `Ctrl+C` oder `docker compose down`. `docker compose down -v` löscht zusätzlich das Volume und damit alle simulierten Sitzungen und Bestellungen.
+
+Nach Codeänderungen baust du das Image mit `docker compose up --build` neu. Für VS Code kannst du denselben Befehl direkt im integrierten Terminal ausführen; mit der Erweiterung **Docker** lassen sich Container, Images, Logs und das Volume zusätzlich über die Seitenleiste verwalten.
+
 ### Optionale Konfiguration
 
 Die Anwendung liest die Prozessumgebung. Für dauerhaft abweichende lokale Werte kannst du [.env.example](.env.example) kopieren, die Kopie ändern und sie vor dem Start in einer POSIX-Shell exportieren.
@@ -91,6 +105,7 @@ python server.py
 
 | Variable | Standard | Bedeutung |
 | --- | --- | --- |
+| `HOST` | `127.0.0.1` | Adresse, an die der HTTP-Server bindet. Im Container wird `0.0.0.0` verwendet |
 | `PORT` | `8765` | HTTP-Port. `0` überlässt die Auswahl eines freien Ports dem Betriebssystem |
 | `MODEL` | `ai/gemma4` | Name des im Runner verfügbaren Modells |
 | `MODEL_BASE_URL` | `http://127.0.0.1:12434/engines/v1` | Basis-URL für `/models` und `/chat/completions` |

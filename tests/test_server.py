@@ -84,9 +84,11 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(settings.database, ROOT / ".werkraum.sqlite3")
         self.assertEqual(settings.model_base_url, "http://127.0.0.1:12434/engines/v1")
         self.assertEqual((settings.port, settings.model), (8765, "ai/gemma4"))
+        self.assertEqual(settings.host, "127.0.0.1")
 
     def test_environment_overrides(self):
         env = {
+            "HOST": "0.0.0.0",
             "PORT": "0",
             "MODEL": "test/model",
             "MODEL_BASE_URL": "http://127.0.0.1:1000/v1",
@@ -94,7 +96,14 @@ class SettingsTests(unittest.TestCase):
         }
         with patch.dict(os.environ, env, clear=True):
             settings = Settings.from_env()
-        self.assertEqual(settings, Settings(0, "test/model", "http://127.0.0.1:1000/v1", Path("local/test.sqlite")))
+        self.assertEqual(
+            settings,
+            Settings(0, "test/model", "http://127.0.0.1:1000/v1", Path("local/test.sqlite"), "0.0.0.0"),
+        )
+
+    def test_invalid_host(self):
+        with patch.dict(os.environ, {"HOST": " "}, clear=True), self.assertRaisesRegex(ValueError, "HOST"):
+            Settings.from_env()
 
     def test_invalid_port(self):
         for port in ("abc", "-1", "65536"):

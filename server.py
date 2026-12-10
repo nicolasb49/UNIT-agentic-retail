@@ -155,7 +155,7 @@ def make_server(settings):
     sessions.initialize()
     model = ModelClient(settings.model, settings.model_base_url)
     handler = partial(Handler, sessions=sessions, model=model, directory=ROOT / "public")
-    return ThreadingHTTPServer(("127.0.0.1", settings.port), handler)
+    return ThreadingHTTPServer((settings.host, settings.port), handler)
 
 
 def main():
@@ -165,7 +165,7 @@ def main():
     except (ValueError, OSError, sqlite3.Error) as exc:
         raise SystemExit(f"Werkraum konnte nicht starten. {exc}") from exc
     with httpd:
-        print(f"Werkraum: http://127.0.0.1:{httpd.server_port}", flush=True)
+        print(f"Werkraum: http://{settings.host}:{httpd.server_port}", flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
